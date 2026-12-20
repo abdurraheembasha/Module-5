@@ -2,31 +2,68 @@
 
 This Python project demonstrates the concept of **Multilevel Inheritance** to collect and display the **name**, **age**, and **location** of a person.
 
-## 🎯 Aim
 
-To write a Python program that uses multilevel inheritance to get and display a person’s name, age, and location.
+## AIM
+To write a Python program that uses multilevel inheritance to get and display a person's name, age, and location.
 
-## 🧠 Algorithm
+## ALGORITHM
+1. Create a parent class `Person` to initialize the name.
+2. Create a child class `Details` that inherits the parent class and initializes age using `super()`.
+3. Create a grandchild class `Location` that inherits the child class and initializes location using `super()`.
+4. Get name, age, and location from the user.
+5. Create an object of the `Location` class.
+6. Display the name, age, and location using class methods.
 
-1. **Parent Class**  
-   - `__init__(name)` initializes the `name` attribute.  
-   - `getName()` returns the `name`.
+## PROGRAM
 
-2. **Child Class (inherits Parent)**  
-   - `__init__(name, age)` initializes `name` using `super()` and adds `age`.  
-   - `getAge()` returns the `age`.
+```python
+class Person:
+    def __init__(self, name):
+        self.name = name
 
-3. **Grandchild Class (inherits Child)**  
-   - `__init__(name, age, location)` initializes `name` and `age` using `super()` and adds `location`.  
-   - `getLocation()` returns the `location`.
+    def getName(self):
+        return self.name
 
-4. **Input & Output**  
-   - Take user input for name, age, and location.  
-   - Create an instance of `Grandchild`.  
-   - Print all details using class methods.
 
-## Program
-Add code here
+class Details(Person):
+    def __init__(self, name, age):
+        super().__init__(name)
+        self.age = age
 
-## Sample Output
+    def getAge(self):
+        return self.age
 
+
+class Location(Details):
+    def __init__(self, name, age, location):
+        super().__init__(name, age)
+        self.location = location
+
+    def getLocation(self):
+        return self.location
+
+
+name = input("Enter name: ")
+age = int(input("Enter age: "))
+location = input("Enter location: ")
+
+obj = Location(name, age, location)
+
+print("Name:", obj.getName())
+print("Age:", obj.getAge())
+print("Location:", obj.getLocation())
+```
+
+## OUTPUT
+
+```text
+Enter name: Abdur Raheem
+Enter age: 18
+Enter location: Chennai
+Name: Abdur Raheem
+Age: 18
+Location: Chennai
+```
+
+## RESULT
+Thus, the Python program using multilevel inheritance to get and display a person's name, age, and location was executed successfully.
